@@ -1,0 +1,17 @@
+{
+  "name": "open-computer-use",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Open Computer Use — Zero-Install, Open-Source, Model-Agnostic macOS Computer Use Daemon, CLI & MCP Server",
+  "scripts": {
+    "build:native": "bash scripts/build-native.sh",
+    "build:mcp": "npm --prefix packages/mcp-server run build",
+    "build": "npm run build:native && npm run build:mcp",
+    "test:unit": "npm --prefix packages/mcp-server test",
+    "test:e2e": "node scripts/verify-e2e.mjs",
+    "test": "npm run test:unit && npm run test:e2e",
+    "clean:cache": "rm -rf native-macos/.build && find . -maxdepth 3 -name '.DS_Store' -delete",
+    "doctor": "node packages/mcp-server/dist/index.js doctor"
+  }
+}

@@ -1,0 +1,10 @@
+.DS_Store
+.env
+.env.*
+.handoff/
+node_modules/
+bin/
+dist/
+native-macos/.build/
+packages/*/dist/
+*.log
